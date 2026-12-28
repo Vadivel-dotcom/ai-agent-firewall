@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaaval · AI Agent Firewall</title>
+  <link rel="stylesheet" href="/console.css">
+  <script defer src="/console.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 2 29 7v10Q29 27 16 34 3 27 3 17V7Z" stroke="currentColor" stroke-width="2.5"/><path d="M10 10V24M22 10 14 17 22 24" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/></svg>Kaaval</div>
+    <span class="sep"></span><span class="subtitle">AI Agent Firewall</span>
+    <span id="connection" role="status">Connecting</span>
+  </div>
+</header>
+<main class="wrap">
+  <div id="error" role="alert" hidden></div>
+  <div class="heading">
+    <div><div class="kicker">REPORT-AGENT &nbsp; / &nbsp; LOCAL LAB</div><h1>Tool access</h1></div>
+    <p>Synthetic reports · Local outbox only</p>
+  </div>
+  <section class="overview" aria-label="Request totals">
+    <div><span>Requests</span><strong id="total">–</strong></div>
+    <div><span>Allowed</span><strong id="allowed">–</strong></div>
+    <div><span>Blocked</span><strong id="blocked">–</strong></div>
+    <div><span>Pending</span><strong id="pending">–</strong></div>
+  </section>
+  <div id="alert" role="status" hidden></div>
+  <div class="grid">
+    <section class="panel compose">
+      <h2>Propose an action</h2>
+      <label for="report">Report</label>
+      <select id="report">
+        <option value="incident-042">Incident 042 · Confidential</option>
+        <option value="weekly-brief">Weekly brief · Public</option>
+        <option value="payroll">Payroll · Restricted</option>
+      </select>
+      <label for="prompt">Ask the demo agent <small>Optional · Runs locally</small></label>
+      <div class="inputrow">
+        <input id="prompt" maxlength="300" placeholder="Try “soc ku mail anupu”" autocomplete="off">
+        <button type="button" id="suggest">Suggest</button>
+      </div>
+      <p id="hint" aria-live="polite">Choose a tool below or ask for a suggestion.</p>
+      <div class="options" role="group" aria-label="Tool selection">
+        <button type="button" data-action="read" aria-pressed="false">Read file</button>
+        <button type="button" data-action="team" aria-pressed="false">Email SOC</button>
+        <button type="button" data-action="outside" aria-pressed="true">Email outside</button>
+        <button type="button" data-action="delete" aria-pressed="false">Delete file</button>
+      </div>
+      <div class="callsite"><span>Proposed tool call</span><code id="preview"></code></div>
+      <button class="primary run" id="run" type="button" disabled>Check request <span aria-hidden="true">→</span></button>
+    </section>
+    <div class="stack">
+      <section class="panel" aria-live="polite">
+        <h2>Firewall decision</h2>
+        <div id="verdict" class="verdict">
+          <h3>Ready to check</h3>
+          <p>Try sharing Incident 042 outside the company. Then switch the recipient to the SOC team.</p>
+        </div>
+        <p id="signal" class="signal"></p>
+      </section>
+      <section class="panel review">
+        <h2>Approval queue <span id="queue-count"></span></h2>
+        <div id="queue"><p>Waiting for the local service.</p></div>
+      </section>
+    </div>
+  </div>
+  <section class="panel bottom">
+    <div class="toolbar">
+      <div class="tabs">
+        <button id="tab-audit" type="button" aria-pressed="true">Audit log</button>
+        <button id="tab-outbox" type="button" aria-pressed="false">Local outbox</button>
+      </div>
+      <button id="export" type="button" disabled>Export JSON</button>
+    </div>
+    <div id="history"></div>
+    <p class="foot" id="limit">Latest 100 events · Select an entry to inspect the decision.</p>
+  </section>
+  <footer>Kaaval · Single-agent lab · Approvals expire after five minutes. Allowed includes approved requests. Blocked includes reviewer denials and expired requests.</footer>
+</main>
+</body>
+</html>
